@@ -98,3 +98,7 @@ strict Content-Security-Policy, as many real sites use.
 - A site that has a rule sees the timezone you chose. That makes you more
   identifiable to that site than RFP's UTC does. That is the point of the rule,
   but only add rules for sites where you want it.
+
+## License
+
+[MIT](LICENSE)
