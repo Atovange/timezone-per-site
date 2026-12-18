@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-soft: #f3f4f7;
+  --fg: #1d2129;
+  --fg-muted: #636b78;
+  --border: #d6d9e0;
+  --accent: #3b5bdb;
+  --accent-fg: #ffffff;
+  --danger: #c92a2a;
+  --ok: #2b8a3e;
+  --radius: 6px;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f2126;
+    --bg-soft: #2a2d34;
+    --fg: #e6e8ec;
+    --fg-muted: #9aa1ad;
+    --border: #3c414b;
+    --accent: #6e8af0;
+    --accent-fg: #0f1220;
+    --danger: #ff8787;
+    --ok: #69db7c;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+a { color: var(--accent); }
+.muted { color: var(--fg-muted); }
+.error { color: var(--danger); }
+
+input[type="text"], input[type="url"], select {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 8px;
+  min-width: 0;
+}
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+input.invalid { border-color: var(--danger); }
+
+button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 10px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--fg-muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+button.icon { padding: 3px 7px; line-height: 1; }
+button.danger:hover { color: var(--danger); border-color: var(--danger); }
+button:disabled { opacity: .4; cursor: default; }
+
+/* on/off switch built on a checkbox */
+.switch { position: relative; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+.switch input { appearance: none; margin: 0; width: 30px; height: 17px; border-radius: 9px; background: var(--border); position: relative; cursor: pointer; transition: background .15s; flex: none; }
+.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; transition: left .15s; }
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { left: 15px; }
+
+.badge { display: inline-block; padding: 1px 6px; border-radius: 9px; font-size: 11px; background: var(--bg-soft); border: 1px solid var(--border); color: var(--fg-muted); }
+.badge.paused { color: var(--danger); border-color: var(--danger); }

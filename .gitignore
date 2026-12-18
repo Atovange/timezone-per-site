@@ -1,0 +1,20 @@
+# Build output (./build.sh)
+dist/
+*.xpi
+*.zip
+
+# web-ext
+web-ext-artifacts/
+.web-extension-id
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Tests
+__pycache__/
+tests/screenshots/

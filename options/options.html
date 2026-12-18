@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Timezone per Site</title>
+  <link rel="icon" href="../icons/icon.svg">
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icons/icon.svg" alt="" width="28" height="28">
+      <h1>Timezone per Site</h1>
+      <label class="switch"><input type="checkbox" id="global"><span id="global-label"></span></label>
+    </header>
+
+    <p class="muted intro">
+      Pages matching a rule see that timezone in <code>Date</code>, <code>Intl</code> and <code>Temporal</code>;
+      everything else keeps the UTC that <code>resistFingerprinting</code> reports.
+      Rules are checked top to bottom and the first active match wins.
+      <b>Domain</b> rules match the domain and all its subdomains.
+      <b>Regex</b> rules are tested, case-insensitively, against the full URL.
+      Changes apply when a page next loads.
+    </p>
+
+    <div class="toolbar">
+      <button class="primary" id="add">Add rule</button>
+      <span class="spacer"></span>
+      <span class="muted" id="count"></span>
+    </div>
+
+    <table id="rules">
+      <thead>
+        <tr>
+          <th class="c-on" title="Active / paused">On</th>
+          <th class="c-type">Type</th>
+          <th class="c-pattern">Domain or regex</th>
+          <th class="c-tz">Timezone</th>
+          <th class="c-now">Time there</th>
+          <th class="c-actions"></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="empty" class="muted" hidden>No rules yet. Add one here, or from the toolbar button on the site itself.</p>
+
+    <section class="tester">
+      <h2>Test a URL</h2>
+      <input type="url" id="test-url" placeholder="https://example.com/some/page" spellcheck="false">
+      <p id="test-result" class="muted"></p>
+    </section>
+  </main>
+
+  <template id="row">
+    <tr>
+      <td class="c-on"><label class="switch"><input type="checkbox" class="f-enabled"></label></td>
+      <td class="c-type">
+        <select class="f-type">
+          <option value="domain">Domain</option>
+          <option value="regex">Regex</option>
+        </select>
+      </td>
+      <td class="c-pattern">
+        <input type="text" class="f-pattern" spellcheck="false">
+        <div class="error f-error"></div>
+      </td>
+      <td class="c-tz"><input type="text" class="f-tz" list="zones" spellcheck="false" placeholder="Europe/Brussels"></td>
+      <td class="c-now muted f-now"></td>
+      <td class="c-actions">
+        <button class="icon f-up" title="Move up">↑</button>
+        <button class="icon f-down" title="Move down">↓</button>
+        <button class="icon danger f-delete" title="Delete">✕</button>
+      </td>
+    </tr>
+  </template>
+
+  <datalist id="zones"></datalist>
+  <script src="../shared/rules.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

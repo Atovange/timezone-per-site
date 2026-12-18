@@ -1,0 +1,40 @@
+{
+  "manifest_version": 2,
+  "name": "Timezone per Site",
+  "version": "1.0.0",
+  "description": "Give chosen websites a real timezone while privacy.resistFingerprinting keeps everything else on UTC. Domain or regex rules, each can be paused.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "timezone-per-site@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": ["storage", "tabs", "<all_urls>"],
+  "background": {
+    "scripts": ["shared/rules.js", "background.js"],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/page.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    }
+  ],
+  "browser_action": {
+    "default_title": "Timezone per Site",
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  }
+}

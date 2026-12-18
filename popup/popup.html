@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../shared/ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon.svg" alt="" width="18" height="18">
+    <strong>Timezone per Site</strong>
+    <label class="switch" title="Turn every rule on or off">
+      <input type="checkbox" id="global">
+    </label>
+  </header>
+
+  <p id="global-off" class="notice" hidden>All rules are switched off.</p>
+
+  <section id="site">
+    <div class="host" id="host"></div>
+
+    <div id="matched" hidden>
+      <div class="rule-line">
+        <span class="badge" id="rule-kind"></span>
+        <code id="rule-pattern"></code>
+      </div>
+      <div class="tz-line">
+        <strong id="rule-tz"></strong>
+        <span class="muted" id="rule-time"></span>
+      </div>
+      <div class="actions">
+        <label class="switch"><input type="checkbox" id="rule-enabled"><span id="rule-enabled-label"></span></label>
+        <span class="spacer"></span>
+        <button id="rule-edit">Edit…</button>
+      </div>
+    </div>
+
+    <form id="add" hidden>
+      <label>Domain
+        <input type="text" id="add-domain" spellcheck="false" required>
+      </label>
+      <label>Timezone
+        <input type="text" id="add-tz" list="zones" spellcheck="false" placeholder="e.g. Europe/Brussels" required>
+      </label>
+      <div class="actions">
+        <span class="muted" id="add-preview"></span>
+        <span class="spacer"></span>
+        <button class="primary" type="submit">Add rule</button>
+      </div>
+      <p class="error" id="add-error"></p>
+    </form>
+
+    <p id="unsupported" class="muted" hidden>Timezones can't be changed on this page.</p>
+  </section>
+
+  <div id="reload-bar" hidden>
+    <span>Reload the tab to apply.</span>
+    <button id="reload" class="primary">Reload</button>
+  </div>
+
+  <footer>
+    <a href="#" id="manage">Manage all rules</a>
+  </footer>
+
+  <datalist id="zones"></datalist>
+  <script src="../shared/rules.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
